@@ -19,6 +19,7 @@ const Login: React.FC = () => {
     try {
       const res = await axiosInstance.post("/auth/login", form);
       localStorage.setItem("User", JSON.stringify(res.data.user));
+      localStorage.setItem("token", res.data.token);
       navigate("/dashboard");
     } catch (err: any) {
       setOpenError(err.response?.data?.message || "Login failed");
